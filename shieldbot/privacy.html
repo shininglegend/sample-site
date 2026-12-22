@@ -86,7 +86,7 @@
 <body>
   <main>
     <h1>Privacy Policy — ShieldBot</h1>
-    <p class="updated"><strong>Last updated:</strong> 2026-07-22</p>
+    <p class="updated"><strong>Last updated:</strong> 2026-12-22</p>
 
     <p class="lede">ShieldBot (“the bot”, “we”, “us”) is a Discord moderation and logging bot. This policy explains what personal data the bot collects, why, how long it is kept, who it is shared with, and the rights you have over it.</p>
 
@@ -131,8 +131,8 @@
     <p>ShieldBot includes an optional AI assistant powered by <strong>Anthropic</strong> (Claude). It is <strong>off by default</strong> and only responds when <strong>all</strong> of the following are true: the server has enabled AI, the bot operator has approved AI for that server, <strong>and the individual user has opted in</strong>. Users who have not opted in receive a one-time disclosure and get no AI reply; their messages are redacted before any AI processing.</p>
     <p>When an opted-in user mentions the bot:</p>
     <ul>
-      <li><strong>Sent to Anthropic:</strong> a transcript of up to the 50 most recent channel messages (trimmed to ~6,000 characters), containing display names/usernames and message content; the mentioning user’s message, nickname, and server roles. Messages from users who have not opted in, or who are AI-banned, are redacted before sending. Raw user IDs are replaced with display names.</li>
-      <li><strong>Stored in the database (<code>ai_logs</code>):</strong> the bot’s <strong>own AI response text</strong>, the server and channel names/IDs, the responding user’s ID, and a message link. This is retained for <strong>safety review</strong> and auto-deleted after <strong>30 days</strong>.</li>
+      <li><strong>Sent to Anthropic:</strong> a transcript of up to the 50 most recent channel messages (trimmed to ~6,000 characters), containing display names/usernames and message content, plus the <strong>reactions</strong> on those messages and who added them; the mentioning user’s message, nickname, and server roles. Messages from users who have not opted in, or who are AI-banned, are redacted before sending, and reactions on those redacted messages are left out. In reactions, only opted-in users who are not AI-banned are named; everyone else is included only as an anonymous count. Raw user IDs are replaced with display names.</li>
+      <li><strong>Stored in the database (<code>ai_logs</code>):</strong> the bot’s <strong>own AI response</strong> — its reply text and/or any emoji reactions it added instead of or alongside replying — the server and channel names/IDs, the responding user’s ID, and a message link (to the bot’s reply, or to your message when the bot only reacted). This is retained for <strong>safety review</strong> and auto-deleted after <strong>30 days</strong>.</li>
       <li><strong>AI memory (separate second opt-in):</strong> if you additionally opt in to memory, the bot may store short factual notes and style preferences about you (capped in number and length) to personalise replies. The extraction process is instructed to exclude special-category data (e.g. religion, health, sexuality, race, politics, precise location) and information about third parties. Memory entries <strong>expire after 30 days</strong>.</li>
     </ul>
     <p>Anthropic processes this data as our sub-processor under Anthropic’s own privacy terms and, per those terms, does <strong>not</strong> use it to train models. See <a href="https://www.anthropic.com/legal/privacy">anthropic.com/legal/privacy</a>.</p>
@@ -145,7 +145,7 @@
       <li>We do not collect payment information.</li>
       <li>We do not sell or rent personal data to anyone.</li>
       <li>We do not use your data for advertising or profiling beyond the optional AI memory feature described above.</li>
-      <li>Message content is not sent to any AI provider except for opted-in users who mention the bot, as described in section 5.</li>
+      <li>Message content and reactions are not sent to any AI provider except when an opted-in user mentions the bot, as described in section 5.</li>
     </ul>
 
     <h2>Legal bases (GDPR)</h2>
@@ -204,7 +204,7 @@
     <h2>Changes to this policy</h2>
     <p>We may update this policy as the bot evolves. Material changes will be reflected by updating the “Last updated” date above. Continued use of the bot after a change constitutes acceptance of the revised policy.</p>
 
-    <footer>Privacy Policy for ShieldBot · Last updated 2026-07-22</footer>
+    <footer>Privacy Policy for ShieldBot · Last updated 2026-12-22</footer>
   </main>
 </body>
 </html>
