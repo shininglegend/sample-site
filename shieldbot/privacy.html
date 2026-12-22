@@ -127,7 +127,11 @@
     <h3>4. Role backups (isolation feature)</h3>
     <p>When the isolation/restore feature removes a user’s roles, the removed <strong>role IDs</strong> are stored against that user’s ID so they can be restored, and are deleted once the roles are restored.</p>
 
-    <h3>5. AI assistant features (double opt-in)</h3>
+    <h3>5. Leveling (opt-in per server)</h3>
+    <p>If a server enables leveling, members earn experience points (XP) for chatting and for time spent in voice channels. The database stores, per member: the server ID, the user ID, and two XP totals (message XP and voice XP). Message XP is calculated from the length of each message; <strong>message content is not stored</strong> for leveling. While you are in a voice channel, the time you joined is held <strong>in memory only</strong> to calculate voice XP, and is discarded when you leave voice or the bot restarts. The server’s leveling setup (reward roles, channel multipliers, roles that earn no XP) is stored as configuration and holds no personal data.</p>
+    <p>XP totals and levels are visible to other members through <code>/rank</code> and <code>/leaderboard</code>, and the bot may announce level-ups in the channel. Your XP is deleted when you leave the server, and server administrators can reset it at any time.</p>
+
+    <h3>6. AI assistant features (double opt-in)</h3>
     <p>ShieldBot includes an optional AI assistant powered by <strong>Anthropic</strong> (Claude). It is <strong>off by default</strong> and only responds when <strong>all</strong> of the following are true: the server has enabled AI, the bot operator has approved AI for that server, <strong>and the individual user has opted in</strong>. Users who have not opted in receive a one-time disclosure and get no AI reply; their messages are redacted before any AI processing.</p>
     <p>When an opted-in user mentions the bot:</p>
     <ul>
@@ -137,15 +141,15 @@
     </ul>
     <p>Anthropic processes this data as our sub-processor under Anthropic’s own privacy terms and, per those terms, does <strong>not</strong> use it to train models. See <a href="https://www.anthropic.com/legal/privacy">anthropic.com/legal/privacy</a>.</p>
 
-    <h3>6. Diagnostics</h3>
-    <p>Operational errors are written to local log files and may be reported to a private developer error channel. These reports can include contextual identifiers (such as a user tag or ID) needed to diagnose the problem.</p>
+    <h3>7. Diagnostics</h3>
+    <p>Operational errors are written to local log files and may be reported to a private developer error channel. These reports can include contextual identifiers (such as a user tag or ID) needed to diagnose the problem. Local log files are deleted automatically after <strong>30 days</strong>.</p>
 
     <h2>Data we do <strong>not</strong> collect</h2>
     <ul>
       <li>We do not collect payment information.</li>
       <li>We do not sell or rent personal data to anyone.</li>
       <li>We do not use your data for advertising or profiling beyond the optional AI memory feature described above.</li>
-      <li>Message content and reactions are not sent to any AI provider except when an opted-in user mentions the bot, as described in section 5.</li>
+      <li>Message content and reactions are not sent to any AI provider except when an opted-in user mentions the bot, as described in section 6.</li>
     </ul>
 
     <h2>Legal bases (GDPR)</h2>
@@ -153,7 +157,7 @@
     <ul>
       <li><strong>Legitimate interests</strong> — server moderation, logging, abuse prevention, and keeping the bot secure and functional.</li>
       <li><strong>Consent</strong> — the AI assistant and AI memory features, which require explicit per-user opt-in and can be withdrawn at any time.</li>
-      <li><strong>Contract / legitimate interests</strong> — providing the ticketing and configuration features requested by the server.</li>
+      <li><strong>Contract / legitimate interests</strong> — providing the ticketing, leveling, and configuration features requested by the server.</li>
     </ul>
 
     <h2>Retention</h2>
@@ -163,18 +167,23 @@
           <tr><th>Data</th><th>Retention</th></tr>
         </thead>
         <tbody>
-          <tr><td>Server/feature configuration</td><td>Until changed or the bot is removed from the server</td></tr>
+          <tr><td>Server/feature configuration</td><td>Until changed; deleted 30 days after the bot is removed from the server</td></tr>
           <tr><td>Cached message content (in memory)</td><td>Up to 24 hours; cleared on restart</td></tr>
           <tr><td>Delivered logs (in Discord channels/webhooks)</td><td>Controlled by Discord and the server, not the bot</td></tr>
-          <tr><td>Support tickets</td><td>Retained until manually removed by the operator</td></tr>
-          <tr><td>Role backups (isolation)</td><td>Until roles are restored</td></tr>
+          <tr><td>Support tickets</td><td>Kept while the bot is in the server; deleted 30 days after it is removed</td></tr>
+          <tr><td>Role backups (isolation)</td><td>Until roles are restored, or 30 days after the bot is removed from the server</td></tr>
+          <tr><td>Leveling XP</td><td>Until you leave the server or an administrator resets it; deleted 30 days after the bot is removed from the server</td></tr>
+          <tr><td>Voice session start time (in memory)</td><td>Until you leave voice; cleared on restart</td></tr>
           <tr><td>AI response logs (<code>ai_logs</code>)</td><td>30 days, then auto-deleted</td></tr>
-          <tr><td>AI memory entries</td><td>30 days, then auto-deleted (or sooner on request)</td></tr>
-          <tr><td>AI consent records</td><td>Until you change them</td></tr>
-          <tr><td>Local error/diagnostic logs</td><td>Kept for troubleshooting; not automatically rotated</td></tr>
+          <tr><td>AI memory entries</td><td>30 days, then auto-deleted (or sooner on request); deleted immediately if the bot is removed from the server</td></tr>
+          <tr><td>AI consent records</td><td>Until you change them; deleted immediately if the bot is removed from the server</td></tr>
+          <tr><td>Local error/diagnostic logs</td><td>30 days, then auto-deleted</td></tr>
         </tbody>
       </table>
     </div>
+
+    <h3>When the bot is removed from a server</h3>
+    <p>When ShieldBot is removed from a server, AI consent records and AI memory for that server are deleted <strong>immediately</strong>, because members can no longer reach the commands to manage them. Everything else the bot holds for that server — configuration, tickets, AI response logs, role backups, and leveling XP — is deleted after a <strong>30-day grace period</strong>, so a temporary removal or permissions mistake doesn’t destroy a server’s setup. If the bot is added back within those 30 days, the deletion is cancelled. If the bot is removed while it is offline, the grace period starts when it next comes online.</p>
 
     <h2>Your rights and how to exercise them</h2>
     <p>Depending on your jurisdiction (including under the GDPR and UK GDPR), you may have the right to access, correct, delete, restrict, or object to the processing of your personal data, and to withdraw consent.</p>
@@ -185,8 +194,9 @@
       <li><code>/memory enable</code> / <code>/memory disable</code> — control AI memory specifically.</li>
       <li><code>/memory forget</code> — delete all of your stored AI memory immediately.</li>
       <li><code>/ai logs</code>, <code>/ai view</code>, <code>/ai status</code> — see what has been logged and remembered about you.</li>
+      <li><code>/rank</code> — see your leveling XP and level.</li>
     </ul>
-    <p>For requests the commands don’t cover — including deletion of your AI response logs (<code>ai_logs</code>) before the 30-day window, or any other access/erasure request — open a <strong>support ticket</strong> in the relevant server or contact the operator at the address above. We aim to respond within a reasonable time and, where required, within one month.</p>
+    <p>For requests the commands don’t cover — including deletion of your AI response logs (<code>ai_logs</code>) before the 30-day window, deletion of your leveling XP, or any other access/erasure request — open a <strong>support ticket</strong> in the relevant server or contact the operator at the address above. We aim to respond within a reasonable time and, where required, within one month.</p>
     <p>Note that some data (such as delivered moderation logs sitting in Discord channels) is under the control of Discord and the server’s administrators; requests about that data may need to be directed to them.</p>
 
     <h2>Data storage and security</h2>
